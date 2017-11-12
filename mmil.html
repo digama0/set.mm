@@ -1,0 +1,452 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="EN-US"><head>
+
+<!-- improve mobile display -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>Home - Intuitionistic Logic Explorer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="shortcut icon" href="http://us.metamath.org/ileuni/favicon.ico" type="image/x-icon">
+
+<style type="text/css">
+<!--
+/* Math symbol image will be shifted down 4 pixels to align with normal
+  text for compatibility with various browsers.  The old ALIGN=TOP for
+  math symbol images did not align in all browsers and should be deleted.
+  All other images must override this shift with STYLE="margin-bottom:0px".
+  (2-Oct-2015 nm) */
+img { margin-bottom: -4px }
+-->
+</style>
+
+</head>
+
+
+<!-- <BODY BGCOLOR="#EEFFFA"> -->
+<body style="padding: 0px 8px" bgcolor="#FFFFFF">
+
+<table cellspacing="0" cellpadding="0" border="0" width="100%">
+
+  <tbody><tr>
+    <td valign="TOP" align="LEFT"><a href="http://us.metamath.org/index.html"><img src="mmil_files/_icon-il.gif" alt="Metamath Home" title="Metamath Home" style="margin-bottom:0px" border="0" width="32" height="32" align="TOP"></a>
+    </td>
+    <td valign="TOP" align="CENTER"><font color="#006633" size="+3"><b>Intuitionistic Logic Explorer Home Page</b></font>
+    </td>
+
+    <td valign="TOP" nowrap="nowrap" align="RIGHT"><font size="-2" face="sans-serif"> <a href="http://us.metamath.org/ileuni/wn.html">First &gt;</a><br><a href="http://us.metamath.org/ileuni/exists2.html">Last &gt;</a></font>
+    </td>
+  </tr>
+
+  <tr>
+    <td colspan="3" valign="TOP" align="LEFT"><font size="-2" face="sans-serif">
+      <a href="http://us.metamath.org/mm.html">Mirrors</a>&nbsp; &gt;
+        &nbsp;<a href="http://us.metamath.org/index.html">Home</a>&nbsp; &gt;
+      &nbsp;ILE Home&nbsp; &gt;
+      &nbsp;<a href="http://us.metamath.org/ileuni/mmtheorems.html">Th. List</a>
+      </font>
+    </td>
+  </tr>
+</tbody></table>
+
+<hr size="1" noshade="noshade">
+
+<center>
+<b><font color="#006633">Created by Mario Carneiro</font></b>
+</center>
+
+<hr size="1" noshade="noshade">
+<b><font color="#006633">Intuitionistic Logic Proof Explorer</font></b>
+
+
+<!--
+<P><I>Intuitionistic Logic</I> (<A
+HREF="https://en.wikipedia.org/wiki/Intuitionistic_logic">Wikipedia</A>
+[accessed 19-Jul-2015], <A
+HREF="http://plato.stanford.edu/entries/logic-intuitionistic/"> Stanford
+Encyclopedia of Philosophy</A> [accessed 19-Jul-2015]) is a logic weaker
+than classical logic that can be thought of as a weakening of classical
+logic such that the law of excluded middle, (<FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> <FONT FACE=sans-serif> &or;</FONT>
+&not; <FONT COLOR="#0000FF"><I>&phi;</I></FONT>), doesn't always hold.
+Specifically, it holds if we have a proof for <FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> or we have a proof for &not; <FONT
+COLOR="#0000FF"><I>&phi;</I></FONT>, but it doesn't necessarily hold if
+we don't have a proof of either one.  Intuitionistic logic can be
+thought of as a constructive logic in which we must build and exhibit
+concrete examples of objects before we can accept their existence.  A
+proof by contradiction, where denial of an assertion to be proved leads
+to asserting a falsehood, will generally not be valid in intuitionistic
+logic.
+-->
+
+<!-- the above was replaced by David A. Wheeler: -->
+
+<p><i>Intuitionistic Logic</i> (<a href="https://en.wikipedia.org/wiki/Intuitionistic_logic">Wikipedia</a>
+[accessed 19-Jul-2015], <a href="http://plato.stanford.edu/entries/logic-intuitionistic/"> Stanford
+Encyclopedia of Philosophy</a> [accessed 19-Jul-2015]) can be
+thought of as a constructive logic in which we must build and exhibit
+concrete examples of objects before we can accept their existence.
+Unproved statements in intuitionistic logic are not given an intermediate truth value,
+instead, they remain of unknown truth value until they are either proved or disproved.
+Intuitionist logic can also be thought of as a weakening of classical
+logic such that the law of excluded middle (LEM), (<font color="#0000FF"><i>&#966;</i></font> <font face="sans-serif"> &#8744;</font>
+¬ <font color="#0000FF"><i>&#966;</i></font>), doesn't always hold.
+Specifically, it holds if we have a proof for <font color="#0000FF"><i>&#966;</i></font> or we have a proof for ¬ <font color="#0000FF"><i>&#966;</i></font>, but it doesn't necessarily hold if
+we don't have a proof of either one.
+There is also no rule for double negation elimination.
+Brouwer observed in 1908 that LEM was abstracted from finite situations,
+then extended without justification to statements about infinite collections.
+
+</p><hr size="1" noshade="noshade">
+
+
+
+<table width="100%"><tbody><tr>
+
+<td valign="top">
+<b><font color="#006633">Contents of this page</font></b>
+<menu>
+  <li> <a href="#overview">Overview of intuitionistic logic</a></li>
+  <li> <a href="#overview2">Overview of this work</a></li>
+  <li> <a href="#axioms">The axioms</a></li>
+  <li> <a href="#theorems">Some theorems</a></li>
+  <li> <a href="#bib">Bibliography</a></li>
+</menu></td>
+
+<td valign="top">
+<b><font color="#006633">Related pages</font></b>
+
+<menu>
+<li> <a href="http://us.metamath.org/ileuni/mmtheorems.html">Table of Contents and Theorem List</a></li>
+<li> <a href="http://us.metamath.org/ileuni/mmbiblio.html">Bibliographic Cross-Reference</a></li>
+<li> <a href="http://us.metamath.org/ileuni/mmdefinitions.html">Definition List</a></li>
+<li> <a href="http://us.metamath.org/ileuni/mmascii.html">ASCII Equivalents for Text-Only Browsers</a></li>
+<li> <a href="http://us.metamath.org/metamath/iset.mm">Metamath database iset.mm (ASCII file)</a></li>
+</menu>
+
+<b><font color="#006633">External links</font></b>
+<menu>
+<li> <a href="https://github.com/digama0/set.mm/commits/intuit">Github repository</a>
+          [accessed 19-Jul-2015]</li>
+</menu>
+
+</td>
+</tr></tbody></table>
+
+<hr size="1" noshade="noshade"><a name="overview"></a><b><font color="#006633">
+Overview of intuitionistic logic</font></b>
+
+<p>(Placeholder for future use)
+
+
+</p><hr size="1" noshade="noshade"><a name="overview2"></a><b><font color="#006633">
+Overview of this work</font></b>
+
+<p>(By Gérard Lang, 19-Jul-2015)
+
+</p><p>Mario Carneiro's work (Metamath database)
+ "iset.mm" provides in Metamath a development of
+"set.mm" whose eventual
+aim is to show how many of the theorems of set theory and
+mathematics that can be derived from classical first order logic can
+also be derived from a weaker system called "intuitionistic logic."  To
+achieve this task, iset.mm adds (or substitutes) 13 intuitionistic
+axioms whose second part of the name begins with the letter "i" to the
+classical logical axioms of set.mm.
+
+</p><p>Among these 13 new axioms, the 6 first
+(<a href="http://us.metamath.org/ileuni/ax-ia1.html">ax-ia1</a>,
+<a href="http://us.metamath.org/ileuni/ax-ia2.html">ax-ia2</a>,
+<a href="http://us.metamath.org/ileuni/ax-ia3.html">ax-ia3</a>,
+<a href="http://us.metamath.org/ileuni/ax-io.html">ax-io</a>,
+<a href="http://us.metamath.org/ileuni/ax-in1.html">ax-in1</a>
+and
+<a href="http://us.metamath.org/ileuni/ax-in2.html">ax-in2</a>), when substituted to
+<a href="http://us.metamath.org/ileuni/ax-3.html">ax-3</a> and added with
+<a href="http://us.metamath.org/ileuni/ax-1.html">ax-1</a>,
+<a href="http://us.metamath.org/ileuni/ax-2.html">ax-2</a>
+and
+<a href="http://us.metamath.org/ileuni/ax-mp.html">ax-mp</a>,
+ allow for the development of intuitionistic
+propositional logic.  Each of them is a theorem of classical
+propositional logic, but ax-3 cannot be derived from them.  Similarly,
+other basic classical theorems, like the third middle excluded or the
+equvalence of a proposition with its double negation, cannot be derived
+in intuitionistic propositional calculus.  Glivenko showed that a
+proposition <font color="#0000FF"><i>&#966;</i></font>
+ is a theorem of classical propositional calculus if and only
+if ¬¬<font color="#0000FF"><i>&#966;</i></font>
+ is a theorem of intuitionistic propositional calculus.
+
+</p><p>The next 4  new axioms
+(<a href="http://us.metamath.org/ileuni/ax-ial.html">ax-ial</a>,
+<a href="http://us.metamath.org/ileuni/ax-i5r.html">ax-i5r</a>,
+<a href="http://us.metamath.org/ileuni/ax-ia1.html">ax-ia1</a>
+and
+<a href="http://us.metamath.org/ileuni/ax-ia2.html">ax-ia2</a>)
+being added to
+<a href="http://us.metamath.org/ileuni/ax-4.html">ax-4</a>,
+<a href="http://us.metamath.org/ileuni/ax-5.html">ax-5</a>,
+<a href="http://us.metamath.org/ileuni/ax-6.html">ax-6</a>,
+<a href="http://us.metamath.org/ileuni/ax-7.html">ax-7</a>
+and
+<a href="http://us.metamath.org/ileuni/ax-gen.html">ax-gen</a>
+allow for the
+development of intuitionistic pure predicate calculus.
+
+</p><p>The last 3 new axioms
+(<a href="http://us.metamath.org/ileuni/ax-i9.html">ax-i9,</a>
+<a href="http://us.metamath.org/ileuni/ax-i11e.html">ax-i11e</a>
+and
+<a href="http://us.metamath.org/ileuni/ax-i12.html">ax-i12</a>)
+ are variants of the
+classical axioms
+<a href="http://us.metamath.org/ileuni/ax-9.html">ax-9</a>,
+<a href="http://us.metamath.org/ileuni/ax-11.html">ax-11</a>
+and
+<a href="http://us.metamath.org/ileuni/ax-12.html">ax-12</a>.
+The substitution of ax-i9 and
+ax-i12 with ax-9 and ax-12 and the addition of ax-i11e with
+<a href="http://us.metamath.org/ileuni/ax-8.html">ax-8</a>,
+<a href="http://us.metamath.org/ileuni/ax-10.html">ax-10</a>,
+<a href="http://us.metamath.org/ileuni/ax-11.html">ax-11</a>,
+<a href="http://us.metamath.org/ileuni/ax-13.html">ax-13</a>,
+<a href="http://us.metamath.org/ileuni/ax-14.html">ax-14</a>
+and
+<a href="http://us.metamath.org/ileuni/ax-17.html">ax-17</a>
+allow for the development of the
+intuitionistic predicate calculus.
+
+</p><p>Each of the 13 new axioms is a theorem of classical first order
+logic with equality.  But some axioms of classical first order logic
+with equality, like ax-3, cannot be derived in the intuitionistic
+predicate calculus.
+
+</p><p>One of the major interests of the intuitionistic predicate calculus
+is that its use can be considered as a realization of the program of the
+constructivist philosophical view of mathematics.
+
+
+</p><hr size="1" noshade="noshade"><a name="axioms"></a><b><font color="#006633">
+The axioms</font></b>
+
+<p>As with the <a href="http://us.metamath.org/mpeuni/mmset.html#axioms">classical axioms</a>
+we have propositional logic and predicate logic.
+
+<p>The axioms of intuitionistic propositional logic consist of some of the axioms from
+classical propositional logic, plus additional axioms for the operation of the 'and',
+'or' and 'not' connectives.
+
+<center>
+<TABLE BORDER CELLSPACING=0 BGCOLOR="#EEFFFA"
+SUMMARY="Axioms of intuitionistic propositional calculus">
+<CAPTION><B>Axioms of intuitionistic propositional calculus</B></CAPTION>
+
+<TR ALIGN=LEFT><TD> <A HREF="/ileuni/ax-1.html"> Axiom <I>Simp</I></A></TD>
+<TD><FONT COLOR="#006633"><B>ax-1</B></FONT></TD>
+<TD><SPAN><FONT COLOR="#808080" FACE=sans-serif>&#8866; </FONT>(<FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> &rarr; (<FONT
+COLOR="#0000FF"><I>&psi;</I></FONT> &rarr; <FONT
+COLOR="#0000FF"><I>&phi;</I></FONT>))</SPAN></TD>
+</TR>
+
+<TR ALIGN=LEFT><TD><A HREF="/ileuni/ax-2.html">Axiom <I>Frege</I></A></TD> <TD
+NOWRAP><FONT COLOR="#006633"><B>ax-2</B></FONT></TD>
+<TD>
+<SPAN><FONT COLOR="#808080" FACE=sans-serif>&#8866; </FONT>((<FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> &rarr; (<FONT
+COLOR="#0000FF"><I>&psi;</I></FONT> &rarr; <FONT
+COLOR="#0000FF"><I>&chi;</I></FONT>)) &rarr; ((<FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> &rarr; <FONT
+COLOR="#0000FF"><I>&psi;</I></FONT>) &rarr; (<FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> &rarr; <FONT
+COLOR="#0000FF"><I>&chi;</I></FONT>)))</SPAN></TD>
+</TR>
+
+<TR ALIGN=LEFT><TD><A
+HREF="/ileuni/ax-mp.html">Rule of Modus Ponens</A></TD> <TD NOWRAP><FONT
+COLOR="#006633"><B>ax-mp</B></FONT></TD>
+<TD><FONT COLOR="#808080" FACE=sans-serif>&#8866; </FONT><FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> &nbsp;&nbsp;&amp; &nbsp;&nbsp;<FONT
+COLOR="#808080" FACE=sans-serif>&#8866; </FONT><FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> &rarr; <FONT
+COLOR="#0000FF"><I>&psi;</I></FONT> &nbsp;&nbsp;=&gt; &nbsp;&nbsp;<FONT
+COLOR="#808080" FACE=sans-serif>&#8866;<FONT
+COLOR="#0000FF"><I>&psi;</I></FONT>
+</TD>
+</TR>
+
+<tr align=left><td><a
+href="/ileuni/ax-ia1.html">Left 'and' elimination</a></td><td><font
+color="#006633"><b>ax-ia1</b></font></td><td>
+<span><font color="#808080" face="sans-serif">&#8866; </font>((<font color="#0000FF"><i>&phi;</i></font>
+<font face="sans-serif">&and;</font> <font color="#0000FF"><i>&psi;</i></font>) &rarr;
+<font color="#0000FF"><i>&phi;</i></font>)</span></td></tr>
+
+<tr align=left><td><a
+href="/ileuni/ax-ia2.html">Right 'and' elimination</a></td><td><font
+color="#006633"><b>ax-ia2</b></font></td><td>
+<span><font color="#808080" face="sans-serif">&#8866; </font>((<font color="#0000FF"><i>&phi;</i></font>
+<font face="sans-serif">&and;</font> <font color="#0000FF"><i>&psi;</i></font>) &rarr;
+<font color="#0000FF"><i>&psi;</i></font>)</span></td></tr>
+
+<tr align=left><td><a
+href="/ileuni/ax-ia3.html">'And' introduction</a></td><td><font
+color="#006633"><b>ax-ia3</b></font></td><td>
+<font color="#808080" face="sans-serif">&#8866; </font>(<font color="#0000FF"><i>&phi;</i></font>
+&rarr; (<font color="#0000FF"><i>&psi;</i></font> &rarr; (<font color="#0000FF"><i>&phi;</i></font>
+<font face="sans-serif">&and;</font> <font color="#0000FF"><i>&psi;</i></font>)))</td></tr>
+
+<tr align="left"><td><a
+href="/ileuni/ax-io.html">Definition of 'or'</a></td><td><font color="#006633"><b>ax-io</b></font></td><td>
+<font color="#808080" face="sans-serif">&#8866; </font>(((<font color="#0000FF"><i>&phi;</i></font>
+<font face="sans-serif"> &or;</font> <font color="#0000FF"><i>&chi;</i></font>)
+&rarr; <font color="#0000FF"><i>&psi;</i></font>)
+&#x2194; ((<font color="#0000FF"><i>&phi;</i></font> &rarr;
+<font color="#0000FF"><i>&psi;</i></font>) <font face="sans-serif">&and;</font>
+(<font color="#0000FF"><i>&chi;</i></font> &rarr; <font color="#0000FF"><i>&psi;</i></font>)))
+
+<tr align="LEFT"><td><a
+href="/ileuni/ax-in1.html">'Not' introduction</a></td><td><font color="#006633"><b>ax-in1</b></font></td><td>
+<span><font color="#808080" face="sans-serif">&#8866;
+</font>((<font color="#0000FF"><i>&phi;</i></font> &rarr; ¬ <font color="#0000FF"><i>&phi;</i></font>)
+&rarr; ¬ <font color="#0000FF"><i>&phi;</i></font>)</span></td></tr>
+
+<tr align="LEFT"><td><a
+href="/ileuni/ax-in2.html">'Not' elimination</a></td><td><font color="#006633"><b>ax-in2</b></font></td><td>
+<span><font color="#808080" face="sans-serif">&#8866; </font>(¬ <font color="#0000FF"><i>&phi;</i></font>
+&rarr; (<font color="#0000FF"><i>&phi;</i></font> &rarr; <font color="#0000FF"><i>&psi;</i></font>))</span></td></tr>
+
+</TABLE>
+
+</center>
+
+<p>Unlike in classical propositional logic, 'and' and 'or' are not readily defined in terms of
+implication and 'not'. In particular, <font color="#0000FF"><i>&phi;</i></font> &or;
+<font color="#0000FF"><i>&psi;</i></font> is not equivalent to ¬ <font color="#0000FF"><i>&phi;</i></font> &rarr;
+<font color="#0000FF"><i>&psi;</i></font>
+nor is <font color="#0000FF"><i>&phi;</i></font> &rarr;
+<font color="#0000FF"><i>&psi;</i></font> equivalent to ¬ <font color="#0000FF"><i>&phi;</i></font> &or;
+<font color="#0000FF"><i>&psi;</i></font>.</p>
+
+<p>The ax-in1 axiom is a form of proof by contradiction which does hold intuitionistically. That is, if
+<font color="#0000FF"><i>&phi;</i></font> implies a contradiction (such as its own negation),
+then one can conclude ¬ <font color="#0000FF"><i>&phi;</i></font>. By contrast, assuming
+¬ <font color="#0000FF"><i>&phi;</i></font>
+and then deriving a contradiction only serves to prove ¬ ¬ <font color="#0000FF"><i>&phi;</i></font>,
+which in intuitionistic logic is not the same as <font color="#0000FF"><i>&phi;</i></font>.
+</p>
+
+<p>The biconditional can be defined as the conjunction of two implications, as in
+<a href="/ileuni/dfbi2.html">dfbi2</a> and <a href="/ileuni/df-bi.html">df-bi</a>. Other ways of understanding
+the biconditional, such as <a href="/ileuni/dfbi1.html">dfbi1</a> or <a href="/ileuni/dfbi3.html">dfbi3</a>,
+however, are classical rather than intuitionistic results (following the proofs on those pages shows they depend on ax-3).</p>
+
+<p>(Placeholder for future addition of predicate logic axioms)</p>
+
+</p><hr size="1" noshade="noshade"><a name="theorems"></a><b><font color="#006633">
+Some theorems</font></b>
+
+
+<p>(Placeholder for future use)
+
+<!--
+<MENU>
+<LI> <A HREF="axext.html">Proof of the ZF Axiom of Extensionality</A></LI>
+<LI> <A HREF="axrep.html">Proof of the ZF Axiom of Replacement</A></LI>
+<LI> <A HREF="axpow.html">Proof of the ZF Axiom of Power Sets</A></LI>
+<LI> <A HREF="axun.html">Proof of the ZF Axiom of Union</A></LI>
+</MENU>
+-->
+
+</p><hr size="1" noshade="noshade"><a name="bib"></a><b><font color="#006633">Bibliography</font></b>&nbsp;&nbsp;&nbsp;
+
+<ol>
+
+<li><a name="BellMachover"></a> [BellMachover] Bell, J. L., and M.
+Machover, <i>A Course in Mathematical Logic,</i> North-Holland,
+Amsterdam (1977) [QA9.B3953].</li>
+
+<li><a name="Hamilton"></a> [Hamilton] Hamilton, A. G., <i>Logic for
+Mathematicians,</i> Cambridge University Press, Cambridge, revised
+edition (1988) [QA9.H298 1988].</li>
+
+<li><a name="KalishMontague"></a> [KalishMontague] Kalish, D. and R.
+Montague, "On Tarski's formalization of predicate logic with
+identity," <i>Archiv für Mathematische Logik und
+Grundlagenforschung,</i> 7:81-101 (1965) [QA.A673].</li>
+
+<li><a name="Kunen"></a> [Kunen] Kunen, Kenneth, <i>Set Theory:  An
+Introduction to Independence Proofs,</i> Elsevier Science B.V.,
+Amsterdam (1980) [QA248.K75].</li>
+
+<li><a name="Margaris"></a> [Margaris] Margaris, Angelo, <i>First Order
+Mathematical Logic,</i> Blaisdell Publishing Company, Waltham,
+Massachusetts (1967) [QA9.M327].</li>
+
+<li><a name="Megill"></a><a name="bibmegill"></a> [Megill] Megill, N.,
+"A Finitely Axiomatized Formalization of Predicate Calculus with
+Equality," <i>Notre Dame Journal of Formal Logic,</i> 36:435-453
+(1995) [QA.N914]; available at  <a href="http://projecteuclid.org/euclid.ndjfl/1040149359">http://projecteuclid.org/euclid.ndjfl/1040149359</a> (accessed
+11 Nov 2014); the <a href="http://us.metamath.org/downloads/finiteaxiom.pdf">PDF
+preprint</a> has the same content (with corrections) but pages are
+numbered 1-22, and the database references use the numbers printed on the
+page itself, not the PDF page numbers.</li>
+
+<li><a name="Mendelson"></a> [Mendelson] Mendelson, Elliott, <i>Introduction to
+Mathematical Logic,</i> 2nd ed., D. Van Nostrand (1979) [QA9.M537].</li>
+
+<li><a name="Monk2"></a> [Monk2] Monk, J. Donald, "Substitutionless
+Predicate Logic with Identity," <i>Archiv für Mathematische Logik
+und Grundlagenforschung,</i> 7:103-121 (1965) [QA.A673].</li>
+
+<li><a name="Quine"></a> [Quine] Quine, Willard van Orman, <i>Set Theory
+and Its Logic,</i> Harvard University Press, Cambridge, Massachusetts,
+revised edition (1969) [QA248.Q7 1969].</li>
+
+<li><a name="Stoll"></a> [Stoll] Stoll, Robert R., <i>Set Theory and Logic,</i>
+Dover Publications, Inc. (1979) [QA248.S7985 1979].</li>
+
+<li><a name="TakeutiZaring"></a> [TakeutiZaring] Takeuti, Gaisi, and
+Wilson M. Zaring, <i>Introduction to Axiomatic Set Theory,</i>
+Springer-Verlag, New York, second edition (1982) [QA248.T136 1982].</li>
+
+<li><a name="Tarski"></a> [Tarski] Tarski, Alfred, "A Simplified
+Formalization of Predicate Logic with Identity," <i>Archiv für
+Mathematische Logik und Grundlagenforschung,</i> 7:61-79 (1965)
+[QA.A673].</li>
+
+<li><a name="WhiteheadRussell"></a> [WhiteheadRussell] Whitehead, Alfred
+North, and Bertrand Russell, <i>Principia Mathematica to *56,</i>
+Cambridge University Press, Cambridge, 1962 [QA9.W592 1962].</li>
+
+</ol>
+
+
+<hr size="1" noshade="noshade">
+
+<table border="0" width="100%"><tbody><tr>
+
+<td width="25%" valign="TOP" align="LEFT"><font size="-2" face="sans-serif">
+&nbsp;</font></td>
+
+<td nowrap="nowrap" align="CENTER"><i><font size="-1">This
+ page was last updated on 22-Jul-2015.</font></i><br><font size="-2" face="ARIAL">Your
+ comments are welcome:
+Norman Megill <a href="http://us.metamath.org/email.html"><img src="mmil_files/_nmemail.gif" alt="nm at alum dot mit dot edu" title="nm at alum dot mit dot edu" style="margin-bottom:-3px" border="0" width="90" height="13"></a><br>
+Copyright terms:
+<a href="http://us.metamath.org/copyright.html#pd">Public domain</a></font></td>
+
+<td width="25%" valign="BOTTOM" align="RIGHT">
+<font size="-2" face="ARIAL">
+<a href="http://validator.w3.org/check?uri=referer">W3C HTML validation</a>
+[external]
+</font>
+</td>
+
+</tr></tbody></table>
+
+
+
+</body></html>
