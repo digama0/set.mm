@@ -220,7 +220,7 @@ intuitionistic predicate calculus.
 
 </p><p>Each of the 13 new axioms is a theorem of classical first order
 logic with equality.  But some axioms of classical first order logic
-with equality, like ax-3, cannot be derivefd in the intuitionistic
+with equality, like ax-3, cannot be derived in the intuitionistic
 predicate calculus.
 
 </p><p>One of the major interests of the intuitionistic predicate calculus
@@ -231,7 +231,119 @@ constructivist philosophical view of mathematics.
 </p><hr size="1" noshade="noshade"><a name="axioms"></a><b><font color="#006633">
 The axioms</font></b>
 
-<p>(Placeholder for future use)
+<p>As with the <a href="http://us.metamath.org/mpeuni/mmset.html#axioms">classical axioms</a>
+we have propositional logic and predicate logic.
+
+<p>The axioms of intuitionistic propositional logic consist of some of the axioms from
+classical propositional logic, plus additional axioms for the operation of the 'and',
+'or' and 'not' connectives.
+
+<center>
+<TABLE BORDER CELLSPACING=0 BGCOLOR="#EEFFFA"
+SUMMARY="Axioms of intuitionistic propositional calculus">
+<CAPTION><B>Axioms of intuitionistic propositional calculus</B></CAPTION>
+
+<TR ALIGN=LEFT><TD> <A HREF="/ileuni/ax-1.html"> Axiom <I>Simp</I></A></TD>
+<TD><FONT COLOR="#006633"><B>ax-1</B></FONT></TD>
+<TD><SPAN><FONT COLOR="#808080" FACE=sans-serif>&#8866; </FONT>(<FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> &rarr; (<FONT
+COLOR="#0000FF"><I>&psi;</I></FONT> &rarr; <FONT
+COLOR="#0000FF"><I>&phi;</I></FONT>))</SPAN></TD>
+</TR>
+
+<TR ALIGN=LEFT><TD><A HREF="/ileuni/ax-2.html">Axiom <I>Frege</I></A></TD> <TD
+NOWRAP><FONT COLOR="#006633"><B>ax-2</B></FONT></TD>
+<TD>
+<SPAN><FONT COLOR="#808080" FACE=sans-serif>&#8866; </FONT>((<FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> &rarr; (<FONT
+COLOR="#0000FF"><I>&psi;</I></FONT> &rarr; <FONT
+COLOR="#0000FF"><I>&chi;</I></FONT>)) &rarr; ((<FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> &rarr; <FONT
+COLOR="#0000FF"><I>&psi;</I></FONT>) &rarr; (<FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> &rarr; <FONT
+COLOR="#0000FF"><I>&chi;</I></FONT>)))</SPAN></TD>
+</TR>
+
+<TR ALIGN=LEFT><TD><A
+HREF="/ileuni/ax-mp.html">Rule of Modus Ponens</A></TD> <TD NOWRAP><FONT
+COLOR="#006633"><B>ax-mp</B></FONT></TD>
+<TD><FONT COLOR="#808080" FACE=sans-serif>&#8866; </FONT><FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> &nbsp;&nbsp;&amp; &nbsp;&nbsp;<FONT
+COLOR="#808080" FACE=sans-serif>&#8866; </FONT><FONT
+COLOR="#0000FF"><I>&phi;</I></FONT> &rarr; <FONT
+COLOR="#0000FF"><I>&psi;</I></FONT> &nbsp;&nbsp;=&gt; &nbsp;&nbsp;<FONT
+COLOR="#808080" FACE=sans-serif>&#8866;<FONT
+COLOR="#0000FF"><I>&psi;</I></FONT>
+</TD>
+</TR>
+
+<tr align=left><td><a
+href="/ileuni/ax-ia1.html">Left 'and' elimination</a></td><td><font
+color="#006633"><b>ax-ia1</b></font></td><td>
+<span><font color="#808080" face="sans-serif">&#8866; </font>((<font color="#0000FF"><i>&phi;</i></font>
+<font face="sans-serif">&and;</font> <font color="#0000FF"><i>&psi;</i></font>) &rarr;
+<font color="#0000FF"><i>&phi;</i></font>)</span></td></tr>
+
+<tr align=left><td><a
+href="/ileuni/ax-ia2.html">Right 'and' elimination</a></td><td><font
+color="#006633"><b>ax-ia2</b></font></td><td>
+<span><font color="#808080" face="sans-serif">&#8866; </font>((<font color="#0000FF"><i>&phi;</i></font>
+<font face="sans-serif">&and;</font> <font color="#0000FF"><i>&psi;</i></font>) &rarr;
+<font color="#0000FF"><i>&psi;</i></font>)</span></td></tr>
+
+<tr align=left><td><a
+href="/ileuni/ax-ia3.html">'And' introduction</a></td><td><font
+color="#006633"><b>ax-ia3</b></font></td><td>
+<font color="#808080" face="sans-serif">&#8866; </font>(<font color="#0000FF"><i>&phi;</i></font>
+&rarr; (<font color="#0000FF"><i>&psi;</i></font> &rarr; (<font color="#0000FF"><i>&phi;</i></font>
+<font face="sans-serif">&and;</font> <font color="#0000FF"><i>&psi;</i></font>)))</td></tr>
+
+<tr align="left"><td><a
+href="/ileuni/ax-io.html">Definition of 'or'</a></td><td><font color="#006633"><b>ax-io</b></font></td><td>
+<font color="#808080" face="sans-serif">&#8866; </font>(((<font color="#0000FF"><i>&phi;</i></font>
+<font face="sans-serif"> &or;</font> <font color="#0000FF"><i>&chi;</i></font>)
+&rarr; <font color="#0000FF"><i>&psi;</i></font>)
+&#x2194; ((<font color="#0000FF"><i>&phi;</i></font> &rarr;
+<font color="#0000FF"><i>&psi;</i></font>) <font face="sans-serif">&and;</font>
+(<font color="#0000FF"><i>&chi;</i></font> &rarr; <font color="#0000FF"><i>&psi;</i></font>)))
+
+<tr align="LEFT"><td><a
+href="/ileuni/ax-in1.html">'Not' introduction</a></td><td><font color="#006633"><b>ax-in1</b></font></td><td>
+<span><font color="#808080" face="sans-serif">&#8866;
+</font>((<font color="#0000FF"><i>&phi;</i></font> &rarr; ¬ <font color="#0000FF"><i>&phi;</i></font>)
+&rarr; ¬ <font color="#0000FF"><i>&phi;</i></font>)</span></td></tr>
+
+<tr align="LEFT"><td><a
+href="/ileuni/ax-in2.html">'Not' elimination</a></td><td><font color="#006633"><b>ax-in2</b></font></td><td>
+<span><font color="#808080" face="sans-serif">&#8866; </font>(¬ <font color="#0000FF"><i>&phi;</i></font>
+&rarr; (<font color="#0000FF"><i>&phi;</i></font> &rarr; <font color="#0000FF"><i>&psi;</i></font>))</span></td></tr>
+
+</TABLE>
+
+</center>
+
+<p>Unlike in classical propositional logic, 'and' and 'or' are not readily defined in terms of
+implication and 'not'. In particular, <font color="#0000FF"><i>&phi;</i></font> &or;
+<font color="#0000FF"><i>&psi;</i></font> is not equivalent to ¬ <font color="#0000FF"><i>&phi;</i></font> &rarr;
+<font color="#0000FF"><i>&psi;</i></font>
+nor is <font color="#0000FF"><i>&phi;</i></font> &rarr;
+<font color="#0000FF"><i>&psi;</i></font> equivalent to ¬ <font color="#0000FF"><i>&phi;</i></font> &or;
+<font color="#0000FF"><i>&psi;</i></font>.</p>
+
+<p>The ax-in1 axiom is a form of proof by contradiction which does hold intuitionistically. That is, if
+<font color="#0000FF"><i>&phi;</i></font> implies a contradiction (such as its own negation),
+then one can conclude ¬ <font color="#0000FF"><i>&phi;</i></font>. By contrast, assuming
+¬ <font color="#0000FF"><i>&phi;</i></font>
+and then deriving a contradiction only serves to prove ¬ ¬ <font color="#0000FF"><i>&phi;</i></font>,
+which in intuitionistic logic is not the same as <font color="#0000FF"><i>&phi;</i></font>.
+</p>
+
+<p>The biconditional can be defined as the conjunction of two implications, as in
+<a href="/ileuni/dfbi2.html">dfbi2</a> and <a href="/ileuni/df-bi.html">df-bi</a>. Other ways of understanding
+the biconditional, such as <a href="/ileuni/dfbi1.html">dfbi1</a> or <a href="/ileuni/dfbi3.html">dfbi3</a>,
+however, are classical rather than intuitionistic results (following the proofs on those pages shows they depend on ax-3).</p>
+
+<p>(Placeholder for future addition of predicate logic axioms)</p>
 
 </p><hr size="1" noshade="noshade"><a name="theorems"></a><b><font color="#006633">
 Some theorems</font></b>
